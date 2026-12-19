@@ -65,12 +65,19 @@ if ( ! class_exists( 'Alg_WC_Payment_Gateways_By_User_Roles_Core' ) ) :
 		 * Check User Roles.
 		 *
 		 * @param array $customer_roles Customer Roles.
-		 * @param array $roles_to_check Roles to Check.
+		 * @param array|string $roles_to_check Roles to check.
 		 * @param bool  $is_single_role If single Role option is enabled.
 		 * @version 1.2.0
 		 * @since   1.2.0
 		 */
 		public function check_user_roles( $customer_roles, $roles_to_check, $is_single_role ) {
+			if ( is_string( $roles_to_check ) ) {
+				$roles_to_check = array( $roles_to_check );
+			}
+			if ( ! is_array( $roles_to_check ) ) {
+				return false;
+			}
+
 			if ( $is_single_role ) {
 				return in_array( $customer_roles, $roles_to_check ); //phpcs:ignore
 			} else {

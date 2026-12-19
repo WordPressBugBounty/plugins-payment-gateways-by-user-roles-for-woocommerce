@@ -41,6 +41,7 @@ if ( ! class_exists( 'Alg_WC_Settings_Payment_Gateways_By_User_Roles' ) ) :
 			global $current_section;
 			return array_merge(
 				apply_filters( 'woocommerce_get_settings_' . $this->id . '_' . $current_section, array() ),
+				( empty( $current_section ) ? Alg_WC_PGUR_Usage_Tracking::settings() : array() ),
 				array(
 					array(
 						'title' => __( 'Reset Settings', 'payment-gateways-by-user-roles-for-woocommerce' ),
@@ -72,7 +73,7 @@ if ( ! class_exists( 'Alg_WC_Settings_Payment_Gateways_By_User_Roles' ) ) :
 			global $current_section;
 			if ( 'yes' === get_option( $this->id . '_' . $current_section . '_reset', 'no' ) ) {
 				foreach ( $this->get_settings() as $value ) {
-					if ( isset( $value['id'] ) ) {
+					if ( isset( $value['id'] ) && Alg_WC_PGUR_Usage_Tracking::CONSENT_OPTION !== $value['id'] ) {
 						$id = explode( '[', $value['id'] );
 						delete_option( $id[0] );
 					}

@@ -3,7 +3,7 @@
  * Plugin Name: Payment Gateways by User Roles for WooCommerce
  * Plugin URI: https://imaginate-solutions.com/downloads/payment-gateways-by-user-roles-for-woocommerce/
  * Description: Set user roles to include/exclude for WooCommerce payment gateways to show up.
- * Version: 1.4.0
+ * Version: 1.5.0
  * Author: Imaginate Solutions
  * Author URI: https://imaginate-solutions.com
  * Text Domain: payment-gateways-by-user-roles-for-woocommerce
@@ -21,6 +21,12 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
 }
+
+if ( ! class_exists( 'Alg_WC_PGUR_Usage_Tracking', false ) ) {
+	require_once __DIR__ . '/includes/class-alg-wc-pgur-usage-tracking.php';
+}
+register_activation_hook( __FILE__, array( 'Alg_WC_PGUR_Usage_Tracking', 'activate' ) );
+register_deactivation_hook( __FILE__, array( 'Alg_WC_PGUR_Usage_Tracking', 'deactivate' ) );
 
 // Check if WooCommerce is active.
 $plugin_woo = 'woocommerce/woocommerce.php';
@@ -59,7 +65,7 @@ if ( ! class_exists( 'Alg_WC_Payment_Gateways_By_User_Roles' ) ) :
 		 * @var   string
 		 * @since 1.0.0
 		 */
-		public $version = '1.4.0';
+		public $version = '1.5.0';
 
 		/**
 		 * Plugin Instance.
@@ -118,6 +124,8 @@ if ( ! class_exists( 'Alg_WC_Payment_Gateways_By_User_Roles' ) ) :
 			// Include required files.
 			$this->includes();
 
+			new Alg_WC_PGUR_Usage_Tracking( __FILE__, 'lite', $this->version );
+
 			// Admin.
 			if ( is_admin() ) {
 				$this->admin();
@@ -150,17 +158,17 @@ if ( ! class_exists( 'Alg_WC_Payment_Gateways_By_User_Roles' ) ) :
 			add_filter( 'woocommerce_get_settings_pages', array( $this, 'add_woocommerce_settings_tab' ) );
 			require_once 'includes/settings/class-alg-wc-payment-gateways-by-user-roles-settings-section.php';
 			add_action( 'init', array( $this, 'pgur_load_general_settings' ), 20 );
-			$this->settings            = array();
-			//$this->settings['general'] = require_once 'includes/settings/class-alg-wc-payment-gateways-by-user-roles-settings-general.php';
+			$this->settings = array();
 			// Version update.
 			if ( get_option( 'alg_wc_payment_gateways_by_user_roles_version', '' ) !== $this->version ) {
 				add_action( 'admin_init', array( $this, 'version_updated' ) );
 			}
 		}
 
-		function pgur_load_general_settings() {
-			require_once 'includes/settings/class-alg-wc-payment-gateways-by-user-roles-settings-general.php';
-			Alg_WC_Payment_Gateways_By_User_Roles::instance()->settings['general'] = new Alg_WC_Payment_Gateways_By_User_Roles_Settings_General();
+		public function pgur_load_general_settings() {
+			if ( ! isset( $this->settings['general'] ) ) {
+				$this->settings['general'] = require_once 'includes/settings/class-alg-wc-payment-gateways-by-user-roles-settings-general.php';
+			}
 		}
 
 		/**

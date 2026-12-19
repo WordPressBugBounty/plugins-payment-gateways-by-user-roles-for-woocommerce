@@ -1,9 +1,9 @@
 === Payment Gateways by User Roles for WooCommerce ===
 Contributors: imagisol, dhruvin
 Tags: woocommerce, payment gateway, user role, role based checkout, role based gateways, role based payments, paypal, cod, bacs, cheque payments, custom user roles, stripe, rule based checkout, custom payment gateway
-Requires at least: 4.4
-Tested up to: 7.1
-Stable tag: 1.4.0
+Requires at least: 5.0
+Tested up to: 7.2
+Stable tag: 1.5.0
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -58,7 +58,16 @@ With this plugin you can set user roles for four standard WooCommerce payment ga
 1. Select which user roles must be checked.
 2. Include or Exclude certain payment gateways for certain users.
 
+== External services ==
+
+This plugin can send an optional weekly usage report to the Imaginate Solutions usage receiver at https://imaginate-solutions.com/?rest_route=/imaginate-usage/v1/usage. Reporting is disabled by default. A report contains a random installation ID, the plugin edition and version, and the WordPress, WooCommerce, and PHP versions. You can change your choice under WooCommerce > Settings > Payment Gateways by User Roles > General. See the privacy policy at https://imaginate-solutions.com/privacy-policy/.
+
 == Changelog ==
+
+= 1.5.0 =
+* Added optional weekly usage tracking.
+* Fixed a checkout error when a saved gateway rule contains a single role string.
+* Fixed duplicate registration of General settings.
 
 = 1.4.0 - 04/06/2025 =
 * Fixed an issue related to string translation causing fatal errors.
